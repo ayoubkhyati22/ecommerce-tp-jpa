@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Configuration de la DataSource MySQL pour TomEE
+  
+  Ce fichier doit être placé dans : TOMEE_HOME/conf/resources.xml
+  
+  Ou vous pouvez ajouter ce contenu dans TOMEE_HOME/conf/tomee.xml
+  à l'intérieur de la balise <tomee>
+-->
+<resources>
+    <Resource id="mysql/EcommerceDS" type="DataSource">
+        # Driver JDBC pour MySQL
+        JdbcDriver com.mysql.cj.jdbc.Driver
+        
+        # URL de connexion à la base de données
+        JdbcUrl jdbc:mysql://localhost:3306/ecommerce_db?useSSL=false&serverTimezone=UTC&allowPublicKeyRetrieval=true
+        
+        # Identifiants de connexion
+        UserName ecommerce
+        Password ecommerce123
+        
+        # Gestion des transactions JTA
+        JtaManaged true
+        
+        # Pool de connexions
+        MaxActive 20
+        MaxIdle 10
+        MaxWait 60000
+        
+        # Validation des connexions
+        TestOnBorrow true
+        TestWhileIdle true
+        ValidationQuery SELECT 1
+    </Resource>
+</resources>

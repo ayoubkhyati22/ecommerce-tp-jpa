@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<persistence version="3.0" xmlns="https://jakarta.ee/xml/ns/persistence">
+    <persistence-unit name="ecommercePU" transaction-type="JTA">
+        <jta-data-source>mysql/EcommerceDS</jta-data-source>
+        <properties>
+            <!-- Pour le développement : crée les tables automatiquement -->
+            <property name="jakarta.persistence.schema-generation.database.action" 
+                      value="drop-and-create"/>
+        </properties>
+    </persistence-unit>
+</persistence>
